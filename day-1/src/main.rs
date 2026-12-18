@@ -1,16 +1,10 @@
-use std::{fs::File, io::Read};
+use utils::{day::Day::Day1, read_input::read_input};
 
 type Id = usize;
 
-const INPUT_PATH: &str = "./input.txt";
-const K: u8 = 3;
-
 /// Read input file and parses vector of usize ids.
-fn read_input(path: &str) -> Option<Vec<Id>> {
-    let mut file = File::open(path).ok()?;
-
-    let mut input = String::new();
-    file.read_to_string(&mut input).ok()?;
+fn parse_ids() -> Option<Vec<Id>> {
+    let input = String::from_utf8(read_input(Day1)?).ok()?;
 
     let mut ids: Vec<Id> = vec![];
     for id in input.split_terminator("\n") {
@@ -49,7 +43,7 @@ fn sort_by_occurence(ids: Vec<Id>) -> Vec<(usize, Id)> {
 }
 
 fn main() {
-    let Some(ids) = read_input(INPUT_PATH) else {
+    let Some(ids) = parse_ids() else {
         return;
     };
 
